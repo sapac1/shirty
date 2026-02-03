@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIZEN | 自然と暮らす。ミニマリスト・ライフスタイル</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500&family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f2f0eb;
+            --ink: #2c2c2c;
+            --moss: #5d6d5a;
+            --clay: #b8a99a;
+            --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 2;
+        }
+
+        h1, h2, h3 { font-family: 'Shippori Mincho', serif; font-weight: 700; }
+
+        /* --- Global Navigation --- */
+        nav {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            position: absolute;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .brand-logo { 
+            font-size: 1.5rem; 
+            letter-spacing: 0.3em; 
+            text-decoration: none; 
+            color: var(--ink);
+            font-family: 'Shippori Mincho', serif;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--ink);
+            margin-left: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero-wrap {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(242, 240, 235, 0.4), rgba(242, 240, 235, 0.4)), 
+                        url('https://images.unsplash.com/photo-1523413363574-c3c44b91967e?auto=format&fit=crop&w=1600&q=80') center/cover;
+        }
+
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 20px; color: var(--moss); }
+        .vertical-text {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            writing-mode: vertical-rl;
+            letter-spacing: 0.5em;
+            font-size: 0.9rem;
+            color: var(--clay);
+        }
+
+        /* --- Collection Grid --- */
+        .section-title { text-align: center; padding: 100px 0 60px; }
+        .section-title span { display: block; font-size: 0.8rem; color: var(--clay); letter-spacing: 0.2em; margin-bottom: 10px; }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2px; /* Minimalist line gap */
+            background-color: #e0ddd7;
+            border: 1px solid #e0ddd7;
+        }
+
+        .item-card {
+            background: var(--paper);
+            padding: 40px;
+            text-align: center;
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .item-card:hover { background: #eceae3; }
+
+        .item-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            margin-bottom: 30px;
+            filter: grayscale(20%);
+        }
+
+        .item-price { display: block; color: var(--moss); font-weight: bold; margin: 10px 0; }
+
+        .buy-btn {
+            border: 1px solid var(--ink);
+            background: transparent;
+            padding: 10px 30px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover { background: var(--ink); color: var(--paper); }
+
+        /* --- Footer & Legal --- */
+        footer { background: #e8e5df; padding: 100px 5% 50px; margin-top: 100px; }
+        .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 50px; }
+        .footer-cols h4 { margin-bottom: 25px; font-size: 0.9rem; border-bottom: 1px solid var(--clay); display: inline-block; }
+        .footer-cols a { display: block; text-decoration: none; color: #666; font-size: 0.85rem; margin-bottom: 12px; cursor: pointer; }
+        
+        .legal-box { max-width: 800px; margin: 80px auto; padding: 0 5%; animation: slideUp 0.7s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2rem; }
+            .vertical-text { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a class="brand-logo" onclick="showPage('home')">SHIZEN.</a>
+        <div class="nav-menu">
+            <a onclick="showPage('home')">商店</a>
+            <a onclick="showPage('contact')">連絡先</a>
+        </div>
+    </nav>
+
+    <div id="view-container">
+        </div>
+
+    <footer>
+        <div class="footer-cols">
+            <div>
+                <h4>自然（SHIZEN）</h4>
+                <p style="font-size: 0.8rem; color: #777;">
+                    〒600-8009<br>
+                    京都市下京区四条通小橋西入真町<br>
+                    info@shizen-store.jp
+                </p>
+            </div>
+            <div>
+                <h4>案内</h4>
+                <a onclick="showPage('home')">すべての道具</a>
+                <a onclick="showPage('refund')">返品・交換</a>
+                <a onclick="showPage('tokushoho')">特定商取引法</a>
+            </div>
+            <div>
+                <h4>規約</h4>
+                <a onclick="showPage('terms')">利用規約</a>
+                <a onclick="showPage('privacy')">個人情報保護</a>
+                <a onclick="showPage('cookie')">クッキーについて</a>
+            </div>
+        </div>
+        <p style="margin-top: 80px; text-align: center; font-size: 0.7rem; color: var(--clay);">© 2026 SHIZEN LIFESTYLE STORE. MADE IN JAPAN.</p>
+    </footer>
+
+    <script>
+        const storeItems = [
+            { name: "手作り陶器の湯呑み", price: 3200, img: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=500&q=80" },
+            { name: "オーガニック リネンエプロン", price: 6800, img: "https://images.unsplash.com/photo-1590735204423-d4444442968f?auto=format&fit=crop&w=500&q=80" },
+            { name: "天然木のトレイ", price: 4500, img: "https://images.unsplash.com/photo-1581428982868-e410dd047a90?auto=format&fit=crop&w=500&q=80" },
+            { name: "和ろうそくセット", price: 2400, img: "https://images.unsplash.com/photo-1602872030219-0ec6d7d915b9?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        const content = {
+            home: `
+                <section class="hero-wrap">
+                    <div class="hero-content">
+                        <h1>心地よい暮らし、<br>自然の道具。</h1>
+                        <p>長く使い続けたい、日本の手仕事を集めました。</p>
+                    </div>
+                    <div class="vertical-text">丁寧な暮らしを提案する</div>
+                </section>
+                <div class="section-title">
+                    <span>COLLECTION</span>
+                    <h2>生活の道具</h2>
+                </div>
+                <div class="items-grid">
+                    ${storeItems.map(item => `
+                        <div class="item-card">
+                            <img src="${item.img}" class="item-img">
+                            <h3>${item.name}</h3>
+                            <span class="item-price">¥${item.price.toLocaleString()}</span>
+                            <button class="buy-btn" onclick="alert('カートに追加')">詳しく見る</button>
+                        </div>
+                    `).join('')}
+                </div>`,
+            contact: `
+                <div class="legal-box">
+                    <h1>お問い合わせ</h1>
+                    <p>商品の在庫状況や、配送に関するご質問はこちらからお願いいたします。</p>
+                    <div style="margin-top: 40px; border-top: 1px solid #ddd; padding-top: 40px;">
+                        <p><strong>メール:</strong> support@shizen-store.jp</p>
+                        <p><strong>電話:</strong> 075-xxx-xxxx (平日10時〜17時)</p>
+                        <p><strong>住所:</strong> 京都市下京区四条通小橋西入真町</p>
+                    </div>
+                </div>`,
+            cookie: `
+                <div class="legal-box">
+                    <h1>クッキーポリシー</h1>
+                    <p>当サイトでは、お客様に最適な状態でご利用いただくため、クッキー（Cookie）を使用しています。</p>
+                    <h2>1. クッキーの利用目的</h2>
+                    <p>・お客様のショッピングカート情報を保持するため<br>・サイトの利用状況を分析し、サービスを改善するため</p>
+                    <h2>2. 第三者によるクッキー</h2>
+                    <p>Google Analyticsなどの分析ツールを利用し、匿名のトラフィックデータを収集しています。これにお名前や住所などの個人情報は含まれません。</p>
+                    <h2>3. 設定の拒否</h2>
+                    <p>ブラウザの設定により、クッキーの受け取りを拒否することが可能です。その場合、お買い物機能が正常に動作しないことがございます。</p>
+                </div>`,
+            refund: `
+                <div class="legal-box">
+                    <h1>返品・交換について</h1>
+                    <h2>お客様都合による返品</h2>
+                    <p>未使用の商品に限り返品を承ります。商品到着後7日以内にご連絡ください。返送料はお客様負担となります。</p>
+                    <h2>不良品・誤配送</h2>
+                    <p>万が一、届いた商品に不備があった場合は速やかに交換させていただきます。送料は当社が負担いたします。</p>
+                </div>`,
+            tokushoho: `
+                <div class="legal-box">
+                    <h1>特定商取引法に基づく表記</h1>
+                    <p><strong>販売業者:</strong> SHIZEN LIFESTYLE合同会社</p>
+                    <p><strong>運営責任者:</strong> 佐藤 健二</p>
+                    <p><strong>所在地:</strong> 〒600-8009 京都市下京区四条通小橋西入真町</p>
+                    <p><strong>支払方法:</strong> クレジットカード、銀行振込、コンビニ決済</p>
+                    <p><strong>引渡し時期:</strong> ご注文確認後、3営業日以内に発送いたします。</p>
+                </div>`,
+            privacy: `
+                <div class="legal-box">
+                    <h1>個人情報保護方針</h1>
+                    <p>当社は、お客様の個人情報を重要なものと認識し、慎重に取り扱います。</p>
+                    <h2>情報の利用</h2>
+                    <p>収集した個人情報は、商品の配送およびアフターサービス、新商品のご案内のみに使用します。第三者に販売・提供することはございません。</p>
+                </div>`
+        };
+
+        function showPage(p) {
+            window.scrollTo(0,0);
+            document.getElementById('view-container').innerHTML = content[p];
+        }
+
+        showPage('home');
+    </script>
+</body>
+</html>
